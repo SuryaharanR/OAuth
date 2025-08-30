@@ -1,0 +1,139 @@
+/* src/styles/auth.css */
+
+/* Global body style */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #1e3498, #d6d2da);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  perspective: 1000px; /* 3D perspective */
+  margin: 0;
+}
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 2rem;
+  background: #cbccd0;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(170, 48, 48, 0.4);
+  z-index: 10;
+}
+
+/* Card animation container */
+.auth-card {
+  background: #a08f8fee;
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transform-style: preserve-3d;
+  animation: float 6s ease-in-out infinite;
+  text-align: center;
+  margin-top: 60px; /* adjust for fixed navbar */
+}
+
+/* Floating 3D animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+  25% { transform: translateY(-10px) rotateX(2deg) rotateY(2deg); }
+  50% { transform: translateY(-15px) rotateX(-2deg) rotateY(-2deg); }
+  75% { transform: translateY(-10px) rotateX(1deg) rotateY(-1deg); }
+}
+
+/* Inputs with subtle 3D effect */
+.auth-card input {
+  border: 1px solid #181e5a;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  margin-bottom: 1rem;
+  background: #0f0d0d;
+  transition: all 0.3s ease;
+}
+
+.auth-card input:focus {
+  border-color: #d9dbe1;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  outline: none;
+}
+
+/* Buttons with hover depth effect */
+.auth-card button {
+  padding: 0.75rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  background: #667eea;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.auth-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(68, 86, 166, 0.4);
+}
+
+/* Success/Error messages with subtle glow */
+.success-message {
+  color: #2ecc71;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 0.75rem;
+  text-shadow: 0 0 5px #2ecc71;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 0.75rem;
+  text-shadow: 0 0 5px #e74c3c;
+}
+
+/* Social login icons */
+.social-login {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.social-login button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.social-login button:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Specific colors for each provider */
+.social-login .google {
+  background: #DB4437;
+}
+
+.social-login .github {
+  background: #333;
+}
